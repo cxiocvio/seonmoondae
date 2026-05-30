@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>알딸딸 (Alttalttal) - 붉고 달콤한 취향의 시작</title>
+    <style>
+        /* CSS Variables for Palette */
+        :root {
+            --tipsy-velvet: #8C0327;
+            --neon-flush: #FF3366;
+            --whiskey-amber: #D9A036;
+            --midnight-haze: #3B2A45;
+            --smoky-lounge: #1A161A;
+            --mahogany-wood: #2D2327;
+            --text-light: #F5F5F5;
+            --text-muted: #B3A1A8;
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--smoky-lounge);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header */
+        header {
+            background-color: rgba(26, 22, 26, 0.95);
+            border-bottom: 1px solid var(--mahogany-wood);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 50px; /* 로고 이미지 높이 조정 */
+            width: auto;
+            display: block;
+            filter: drop-shadow(0 0 8px rgba(255, 51, 102, 0.4));
+            transition: transform 0.3s ease;
+        }
+
+        .logo-img:hover {
+            transform: scale(1.05);
+        }
+
+        .slogan {
+            font-size: 0.95rem;
+            color: var(--whiskey-amber);
+            font-weight: 500;
+            letter-spacing: -0.02em;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 10rem 2rem 6rem 2rem;
+            background: linear-gradient(135deg, var(--smoky-lounge) 40%, var(--midnight-haze) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 75vh;
+            border-bottom: 1px solid var(--mahogany-wood);
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            color: var(--text-light);
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.03em;
+        }
+
+        .hero h1 span {
+            color: var(--neon-flush);
+            text-shadow: 0 0 20px rgba(255, 51, 102, 0.4);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            word-break: keep-all;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background-color: var(--tipsy-velvet);
+            color: var(--text-light);
+            padding: 1.1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            border: 2px solid var(--neon-flush);
+            box-shadow: 0 4px 20px rgba(140, 3, 39, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn:hover {
+            background-color: var(--neon-flush);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(255, 51, 102, 0.6);
+        }
+
+        /* Features Section */
+        .features {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--mahogany-wood);
+            border: 1px solid rgba(217, 160, 54, 0.1);
+            border-radius: 16px;
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--tipsy-velvet), var(--whiskey-amber));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--whiskey-amber);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            color: var(--whiskey-amber);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            word-break: keep-all;
+        }
+
+        /* Bottom Decorations */
+        .strawberry-decorations {
+            background-color: #110E11;
+            text-align: center;
+            padding: 3rem 0 1rem 0;
+            font-size: 1.8rem;
+            letter-spacing: 15px;
+            animation: floatDecor 3s ease-in-out infinite;
+        }
+
+        @keyframes floatDecor {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* Footer */
+        footer {
+            background-color: #110E11;
+            padding: 2rem 2rem 4rem 2rem;
+            text-align: center;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo-img {
+            height: 80px; /* 푸터 로고 이미지 높이 */
+            width: auto;
+            margin: 0 auto 1.5rem auto;
+            display: block;
+            filter: drop-shadow(0 0 10px rgba(255, 51, 102, 0.3));
+        }
+
+        .footer-contact {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Helpers */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* -------------------------------------------
+           🍷 Wine Pouring Animation Widget
+           ------------------------------------------- */
+        .pouring-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 110px;
+            z-index: 9999;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .pouring-widget:hover {
+            transform: scale(1.1);
+        }
+
+        .pouring-widget::before {
+            content: '알딸딸 한 잔~ 🍷';
+            position: absolute;
+            top: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--neon-flush);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 4px 8px;
+            border-radius: 4px;
+            opacity: 0;
+            white-space: nowrap;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            box-shadow: 0 2px 10px rgba(255, 51, 102, 0.4);
+        }
+        
+        .pouring-widget:hover::before {
+            opacity: 1;
+        }
+
+        .glass-bowl {
+            position: absolute;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 46px;
+            height: 44px;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            border-top: none;
+            border-radius: 5px 5px 23px 23px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: inset 0 0 12px rgba(140, 3, 39, 0.2);
+            z-index: 2;
+        }
+
+        .glass-stem {
+            position: absolute;
+            top: 69px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 25px;
+            background: rgba(255, 255, 255, 0.4);
+            z-index: 1;
+        }
+
+        .glass-base {
+            position: absolute;
+            top: 94px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 32px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .liquid {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(to top, var(--tipsy-velvet), #A61A3A);
+            animation: fillWine 4s ease-in-out infinite;
+        }
+
+        .stream {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            background: var(--tipsy-velvet);
+            border-radius: 2px;
+            animation: pourWine 4s ease-in-out infinite;
+            box-shadow: 0 0 6px var(--tipsy-velvet);
+            z-index: 3;
+        }
+
+        @keyframes fillWine {
+            0% { height: 0%; }
+            20% { height: 0%; }
+            70% { height: 75%; }
+            90% { height: 75%; }
+            100% { height: 0%; }
+        }
+
+        @keyframes pourWine {
+            0% { height: 0; opacity: 0; }
+            10% { height: 55px; opacity: 1; }
+            60% { height: 55px; opacity: 1; }
+            70% { height: 0; opacity: 0; transform: translateX(-50%) translateY(40px); }
+            100% { height: 0; opacity: 0; }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 0.8rem;
+                padding: 1rem;
+            }
+            .logo-img { height: 40px; }
+            .slogan { font-size: 0.85rem; }
+            .hero { padding-top: 10rem; min-height: auto; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1.05rem; margin-bottom: 2rem; }
+            .cta-btn { padding: 1rem 2rem; font-size: 1rem; }
+            .features { padding: 4rem 1.5rem; }
+            .features-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+            .card { padding: 2.5rem 1.5rem; }
+            footer { padding: 2rem 1.5rem 3rem 1.5rem; }
+            .menu-grid { grid-template-columns: 1fr !important; }
+            .pouring-widget { bottom: 15px; right: 15px; transform: scale(0.8); }
+            .pouring-widget:hover { transform: scale(0.9); }
+            .strawberry-decorations { font-size: 1.4rem; letter-spacing: 10px; }
+            .footer-logo-img { height: 60px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Header (Logo Image Applied) -->
+    <header>
+        <div class="header-container">
+            <a href="#">
+                <img src="ChatGPT Image 2026년 5월 30일 오전 11_54_45.png" alt="알딸딸 로고" class="logo-img">
+            </a>
+            <div class="slogan">붉고 달콤한 취향의 시작</div>
+        </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>진한 버건디 빛 오크통에 담긴<br><span>논산 설향 딸기</span>의 매혹</h1>
+            <p>짙은 우드톤의 아늑한 바 라운지에서 대를 이어온 명인과 함께 나만의 핑크빛 수제 전통주를 빚어냅니다. 인공 색소 없이 신선한 과즙으로 가득 채운 몽환적인 취기를 지금 경험해 보세요.</p>
+            
+            <!-- Action Buttons Area -->
+            <div class="action-area" style="display: flex; flex-direction: column; align-items: center; gap: 1.5rem; margin-bottom: 4rem;">
+                <div class="btn-group" style="display: flex; gap: 1.2rem; flex-wrap: wrap; justify-content: center;">
+                    <button class="cta-btn" id="ctaButton">지금 주문하기</button>
+                    <button class="cta-btn" id="expButton" style="background-color: transparent; border-color: var(--whiskey-amber); color: var(--whiskey-amber); box-shadow: none;">
+                        딸기 막걸리 제작 체험 예약
+                    </button>
+                </div>
+
+                <!-- 4 Signature Menus -->
+                <div id="menuContainer" style="display: none; width: 100%; max-width: 700px; background: rgba(45, 35, 39, 0.6); border: 1px solid var(--mahogany-wood); border-radius: 16px; padding: 2rem; margin-top: 1rem; backdrop-filter: blur(5px); animation: fadeIn 0.5s ease;">
+                    <h2 style="font-size: 1.4rem; color: var(--whiskey-amber); margin-bottom: 1.5rem; font-weight: 700;">Alttalttal Signature Menu</h2>
+                    <div class="menu-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; text-align: left;">
+                        <div class="menu-item" style="padding: 1rem; background: var(--smoky-lounge); border-radius: 8px; border-left: 3px solid var(--tipsy-velvet);">
+                            <h4 style="color: var(--text-light); font-size: 1.05rem; margin-bottom: 0.3rem;">01. 팁시 벨벳 에디션 (750ml)</h4>
+                            <p style="color: var(--text-muted); font-size: 0.85rem;">오크통 숙성 딸기 베이스의 깊고 묵직한 다크 버건디 과실주</p>
+                        </div>
+                        <div class="menu-item" style="padding: 1rem; background: var(--smoky-lounge); border-radius: 8px; border-left: 3px solid var(--neon-flush);">
+                            <h4 style="color: var(--text-light); font-size: 1.05rem; margin-bottom: 0.3rem;">02. 네온 플러시 탁주 (500ml)</h4>
+                            <p style="color: var(--text-muted); font-size: 0.85rem;">알딸딸하게 달아오르는 핑크빛 탄산 생딸기 막걸리</p>
+                        </div>
+                        <div class="menu-item" style="padding: 1rem; background: var(--smoky-lounge); border-radius: 8px; border-left: 3px solid var(--whiskey-amber);">
+                            <h4 style="color: var(--text-light); font-size: 1.05rem; margin-bottom: 0.3rem;">03. 위스키 앰버 프리미엄</h4>
+                            <p style="color: var(--text-muted); font-size: 0.85rem;">논산 쌀 고두밥과 딸기 누룩으로 빚은 골드빛 최고급 약주</p>
+                        </div>
+                        <div class="menu-item" style="padding: 1rem; background: var(--smoky-lounge); border-radius: 8px; border-left: 3px solid var(--midnight-haze);">
+                            <h4 style="color: var(--text-light); font-size: 1.05rem; margin-bottom: 0.3rem;">04. 홈 브루잉 킷 (DIY)</h4>
+                            <p style="color: var(--text-muted); font-size: 0.85rem;">집에서도 마스터의 양조를 그대로 재현하는 수제 전통주 키트</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Features Section -->
+    <section class="features">
+        <div class="features-grid">
+            <div class="card">
+                <span class="card-icon">🪵</span>
+                <h3>신선 산지직송</h3>
+                <p>논산 청정 하우스에서 새벽에 수확한 가장 신선한 생딸기만을 엄선하여 양조장으로 즉시 직송합니다.</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">🍓</span>
+                <h3>최고 품질 설향</h3>
+                <p>풍부한 과즙과 독보적인 새콤달콤함을 자랑하는 국산 품종 '설향' 100%로 빚어 깊은 풍미를 완성합니다.</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">🏆</span>
+                <h3>논산 1위 생산지</h3>
+                <p>대한민국 최대 딸기 특구이자 60년 재배 노하우를 가진 논산 로컬 양조장과의 힙한 협업 프로젝트입니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🍓 하단 데코레이션 섹션 -->
+    <div class="strawberry-decorations">
+        ✨ 🍓 🍷 🍓 ✨ 🍓 🍷 🍓 ✨
+    </div>
+
+    <!-- 4. Footer (Logo Image Applied) -->
+    <footer>
+        <div class="footer-container">
+            <img src="ChatGPT Image 2026년 5월 30일 오전 11_54_45.png" alt="알딸딸 푸터 로고" class="footer-logo-img">
+            <div class="footer-contact">
+                <p>이메일: contact@alttalttal.com | 전화: 041-123-4567</p>
+                <p style="margin-top: 0.5rem; color: #555;">&copy; 2026 알딸딸. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 🍷 Floating Wine Pouring Animation Widget -->
+    <div class="pouring-widget" onclick="alert('오늘 하루도 알딸딸하게 기분 좋은 밤 되세요! 🍓🍷')">
+        <div class="stream"></div>
+        <div class="glass-bowl">
+            <div class="liquid"></div>
+        </div>
+        <div class="glass-stem"></div>
+        <div class="glass-base"></div>
+    </div>
+
+    <!-- JavaScript Handling Interaction -->
+    <script>
+        document.getElementById('ctaButton').addEventListener('click', function() {
+            const menuContainer = document.getElementById('menuContainer');
+            if (menuContainer.style.display === 'none') {
+                menuContainer.style.display = 'block';
+                this.textContent = '메뉴 닫기';
+            } else {
+                menuContainer.style.display = 'none';
+                this.textContent = '지금 주문하기';
+            }
+        });
+
+        document.getElementById('expButton').addEventListener('click', function() {
+            alert('명인과 함께하는 [알딸딸 딸기 막걸리 제작 원데이 클래스] 상세 예약 페이지로 이동합니다.');
+        });
+    </script>
+</body>
+</html>
